@@ -32,6 +32,7 @@ using Reactor.Utilities;
 using System.Globalization;
 using Vigilante.Interfaces;
 using TownOfUs.Modifiers.Game.Alliance;
+using Reactor.Utilities.Extensions;
 
 namespace Vigilante.Roles.Crewmate;
 
@@ -140,7 +141,7 @@ public sealed class DecryptorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
             else
             {
                 var notif = Helpers.CreateAndShowNotification(
-                    $"<b>{MiraLocaleManager.Get("Vigilante.Feedback.Decryptor.EvilsAlertEgo")}</b>",
+                    $"<b>{MiraLocaleManager.Get("Vigilante.Feedback.Decryptor.EvilsAlertEgo").Replace("<icon>", "<sprite name=\"TouMira.Modifier.Alliance.Egotist.Masked\">").Replace("<egotist>", $"{TownOfUsColors.Egotist.ToTextColor()}egotist</color>")}</b>",
                     Color.white, new Vector3(0f, 1f, -20f), spr: VigilanteAssets.DecryptorIcon.LoadAsset());
 
                     notif.AdjustNotification();
@@ -152,7 +153,7 @@ public sealed class DecryptorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
         if (PlayerControl.LocalPlayer.IsCrewmate() && decryptor.HasModifier<EgotistModifier>())
         {
             var notif = Helpers.CreateAndShowNotification(
-                    $"<b>{MiraLocaleManager.Get("Vigilante.Feedback.Decryptor.CrewAlertEgo")}</b>",
+                    $"<b>{MiraLocaleManager.Get("Vigilante.Feedback.Decryptor.CrewAlertEgo").Replace("<icon>", "<sprite name=\"TouMira.Modifier.Alliance.Egotist.Masked\">").Replace("<egotist>", $"{TownOfUsColors.Egotist.ToTextColor()}egotist</color>")}</b>",
                     Color.white, new Vector3(0f, 1f, -20f), spr: VigilanteAssets.DecryptorIcon.LoadAsset());
 
                     notif.AdjustNotification();
