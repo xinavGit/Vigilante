@@ -259,18 +259,21 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
     [MethodRpc((uint)VigilanteRpcs.RitualistRitualize)]
     public static void RpcRitualistRitualize(PlayerControl ritualist, PlayerControl victim, RoleBehaviour victimRole)
     {
-        Info("DEBUG 1");
         victim.AddModifier<RitualistRitualizedModifier>(victimRole);
 
         if ((RitualistRitualDeathType)OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == RitualistRitualDeathType.DuringRound)
                 {
+                    var notif1 = Helpers.CreateAndShowNotification(
+                    $"<b>{MiraLocaleManager.Get("Vigilante.Feedback.Ritualist.Elimination")
+                    .Replace("<player>", $"{victim.Data.PlayerName}")}</b>",
+                    Color.white, new Vector3(0f, 1f, -20f), spr: VigilanteAssets.RitualistIcon.LoadAsset());
+
                     if (!PlayerControl.LocalPlayer.IsHost())
                     {
                         return;
                     }
 
 
-                    Info("DEBUG 2");
 
                     ritualist.RpcSpecialMurder(victim, MeetingCheck.OutsideMeeting, true, true, resetKillTimer: false, teleportMurderer: false, causeOfDeath: "RitualistRitualized");
                 }
@@ -305,30 +308,5 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
         }
 
         return false;
-    }
-
-
-    public void FixedUpdate()
-    {
-        if (!Player || Player.Data.Role is not RitualistRole ritualist || Player.HasDied() || !Player.AmOwner ||
-            MeetingHud.Instance || ritualist.CorrectRituals == 0)
-        {
-            return;
-        }
-        
-        var value = (OptionGroupSingleton<RitualistOptions>.Instance.CooldownSpeedIncrease - 1)^(ritualist.CorrectRituals);
-        
-        foreach (var ability in CustomButtonManager.Buttons)
-        {
-            if (ability.EffectActive) continue;
-            if (ability.TimerPaused) continue;
-
-            ability.DecreaseTimer(Time.deltaTime * value);
-        }
-
-        if (!Player.inVent)
-        {
-            Player.killTimer -= Time.deltaTime * value;
-        }
     }
 }

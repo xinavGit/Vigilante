@@ -267,13 +267,13 @@
     <string name="Vigilante.Role.Ritualist.TabDescription">Preform blood rituals to guess roles without dying on misguess.</string> <!-- remember oracle bless stuff -->
     <string name="Vigilante.Role.Ritualist.WikiDescription">The Ritualist is an Impostor Killing role that can attempt to guess the roles of players during the round using blood rituals. The Ritualist will know if they are right or wrong about their guess. If they are right, their role will be visible to all impostors and the Ritualist can strike down the revealed player during the meeting. It will be publicly announced that a Ritualist has striked a player.</string>
     <string name="Vigilante.Role.Ritualist.Ritual">Ritual</string>
-    <string name="Vigilante.Role.Ritualist.Ritual.WikiDescription">Preform a blood ritual, attempting to guess a player's role. If you are correct, their role will be visible to all impostors and you can strike them down in the meeting. Being wrong will increase your ritual cooldown.</string>
+    <string name="Vigilante.Role.Ritualist.Ritual.WikiDescription">Preform a blood ritual, attempting to guess a player's role. If you are correct, their role will be visible to all impostors and depending on settings you can either strike them down in the meeting or they will die immediately. Being wrong will increase your ritual cooldown.</string>
     <string name="Vigilante.Role.Ritualist.Eliminate">Strike</string>
     <string name="Vigilante.Role.Ritualist.Eliminate.WikiDescription">Kill a player who was successfully blood-ritualized. Only the Ritualist can do this to a ritualized player. It will be publicly announced that a Ritualist killed the player. Does not work on blessed players.</string>
     <!-- Ritualist Feedback -->
     <string name="Vigilante.Feedback.Ritualist.RitualFail">Your ritual failed. [player] does not seem to be the [role]! </string>
     <string name="Vigilante.Feedback.Ritualist.BloodSlows">You feel your blood slow down.</string>
-    <string name="Vigilante.Feedback.Ritualist.RitualSuccess">Your ritual succeeded! You can now eliminate [player] in the meeting.</string>
+    <string name="Vigilante.Feedback.Ritualist.RitualSuccess">Your ritual succeeded! [player] has been ritualized.</string>
     <string name="Vigilante.Feedback.Ritualist.BloodSurges">You feel your blood surging!</string>
     <string name="Vigilante.Feedback.Ritualist.EliminateSuccess">[player] was eliminated.</string>
     <string name="Vigilante.Feedback.Ritualist.EliminateFail">[player] could not be eliminated! They must be blessed or immune.</string>
