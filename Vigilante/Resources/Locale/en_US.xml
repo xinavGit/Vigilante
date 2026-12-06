@@ -283,6 +283,10 @@
     <string name="Vigilante.Options.Ritualist.MaxEliminations">Max Strikes</string>
     <string name="Vigilante.Options.Ritualist.RitualCooldown">Ritual Cooldown</string>
     <string name="Vigilante.Options.Ritualist.CooldownIncrease">Cooldown Increase Per Failed Ritual</string>
+    <string name="Vigilante.Options.Ritualist.CooldownSpeedIncrease">Cooldown Speed Boost Per Correct Ritual</string>
+    <string name="Vigilante.Options.Ritualist.RitualDeathType">Ritual Death Type</string>
+    <string name="Vigilante.Options.Ritualist.RitualDeathTypeEnumInMeeting">Strike In Meeting</string>
+    <string name="Vigilante.Options.Ritualist.RitualDeathTypeEnumInRound">Kill During Round</string>
     <string name="Vigilante.Options.Ritualist.NotifyVictim">Notify Victim On Ritual</string>
     <string name="Vigilante.Options.Ritualist.CanRitCI">Ritualist Can Strike Crew Investigatives</string>
 

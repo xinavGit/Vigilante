@@ -3,6 +3,7 @@ using Il2CppInterop.Runtime.Attributes;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Modifiers;
+using MiraAPI.Networking;
 using MiraAPI.Patches.Stubs;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
@@ -54,7 +55,8 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
 
     public float StrikesLeft { get; set; }
 
-    public float IncorrectRituals { get; set; }
+    public int IncorrectRituals { get; set; }
+    public int CorrectRituals { get; set; }
 
     public CustomRoleConfiguration Configuration => new(this)
     {
@@ -68,6 +70,7 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
         RoleBehaviourStubs.Initialize(this, player);
         StrikesLeft = OptionGroupSingleton<RitualistOptions>.Instance.MaxEliminations.Value;
         IncorrectRituals = 0;
+        CorrectRituals = 0;
         
         
         eliminateMenu = new MeetingMenu(
@@ -201,11 +204,13 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
             });
     }
 
+    [HideFromIl2Cpp]
     public void OpenRoleMenu(PlayerControl player)
     {
         var playerMenu = GuesserMenu.Create();
         playerMenu.Begin(IsRoleValid, ClickRoleHandle);
 
+        [HideFromIl2Cpp]
         void ClickRoleHandle(RoleBehaviour role)
         {
             playerMenu.Close();
@@ -223,7 +228,7 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
 
                 notif1.AdjustNotification();
 
-                player.RpcAddModifier<RitualistRitualizedModifier>(role);
+                RpcRitualistRitualize(PlayerControl.LocalPlayer, player, role);
             }
             else
             {
@@ -250,6 +255,27 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
             CustomButtonSingleton<RitualistRitualButton>.Instance.ResetCooldownAndOrEffect();
         }
     }
+
+    [MethodRpc((uint)VigilanteRpcs.RitualistRitualize)]
+    public static void RpcRitualistRitualize(PlayerControl ritualist, PlayerControl victim, RoleBehaviour victimRole)
+    {
+        Info("DEBUG 1");
+        victim.AddModifier<RitualistRitualizedModifier>(victimRole);
+
+        if ((RitualistRitualDeathType)OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == RitualistRitualDeathType.DuringRound)
+                {
+                    if (!PlayerControl.LocalPlayer.IsHost())
+                    {
+                        return;
+                    }
+
+
+                    Info("DEBUG 2");
+
+                    ritualist.RpcSpecialMurder(victim, MeetingCheck.OutsideMeeting, true, true, resetKillTimer: false, teleportMurderer: false, causeOfDeath: "RitualistRitualized");
+                }
+    }
+
 
     private bool IsRoleValid(RoleBehaviour role)
     {
@@ -279,5 +305,30 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
         }
 
         return false;
+    }
+
+
+    public void FixedUpdate()
+    {
+        if (!Player || Player.Data.Role is not RitualistRole ritualist || Player.HasDied() || !Player.AmOwner ||
+            MeetingHud.Instance || ritualist.CorrectRituals == 0)
+        {
+            return;
+        }
+        
+        var value = (OptionGroupSingleton<RitualistOptions>.Instance.CooldownSpeedIncrease - 1)^(ritualist.CorrectRituals);
+        
+        foreach (var ability in CustomButtonManager.Buttons)
+        {
+            if (ability.EffectActive) continue;
+            if (ability.TimerPaused) continue;
+
+            ability.DecreaseTimer(Time.deltaTime * value);
+        }
+
+        if (!Player.inVent)
+        {
+            Player.killTimer -= Time.deltaTime * value;
+        }
     }
 }
