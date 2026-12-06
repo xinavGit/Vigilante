@@ -245,7 +245,7 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
 
                 notif1.AdjustNotification();
 
-                RpcRitualistRitualize(PlayerControl.LocalPlayer, player, role);
+                RpcRitualistRitualize(PlayerControl.LocalPlayer, player, RoleId.Get(role.GetType()));
             }
             else
             {
@@ -274,9 +274,9 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
     }
 
     [MethodRpc((uint)VigilanteRpcs.RitualistRitualize)]
-    public static void RpcRitualistRitualize(PlayerControl ritualist, PlayerControl victim, RoleBehaviour victimRole)
+    public static void RpcRitualistRitualize(PlayerControl ritualist, PlayerControl victim, ushort victimRoleId)
     {
-        victim.AddModifier<RitualistRitualizedModifier>(victimRole);
+        victim.AddModifier<RitualistRitualizedModifier>(victimRoleId);
 
         if ((RitualistRitualDeathType)OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == RitualistRitualDeathType.DuringRound)
                 {
