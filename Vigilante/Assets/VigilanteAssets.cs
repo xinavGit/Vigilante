@@ -56,7 +56,7 @@ public static class VigilanteAssets
     public static LoadableAsset<Sprite> InspectorBanner { get; } = new LoadableResourceAsset($"{BannerPath}.InspectorBanner.png");
     public static LoadableAsset<Sprite> DisruptorBanner { get; } = new LoadableResourceAsset($"{BannerPath}.DisruptorBanner.png");
     public static LoadableAsset<Sprite> DiplomatBanner { get; } = new LoadableResourceAsset($"{BannerPath}.DiplomatBanner.png");
-    // i forgot to make one for ritualist
+    public static LoadableAsset<Sprite> RitualistBanner { get; } = new LoadableResourceAsset($"{BannerPath}.RitualistBanner.png");
 
 
     public static LoadableAsset<Sprite> CourtOverlay { get; } = new LoadableResourceAsset($"Vigilante.Resources.CourtOverlay.png");

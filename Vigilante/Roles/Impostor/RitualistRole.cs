@@ -61,7 +61,7 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
     public CustomRoleConfiguration Configuration => new(this)
     {
         IconTmp = TmpSpriteUtils.CreateSpriteAsset(VigilanteAssets.RitualistIcon.LoadAsset(), "Vigilante.Role.Impostor.Ritualist", 1.45f),
-        OptionsScreenshot = TouBanners.ImpostorRoleBanner,
+        OptionsScreenshot = VigilanteAssets.RitualistBanner,
         Icon = VigilanteAssets.RitualistIcon
     };
 
