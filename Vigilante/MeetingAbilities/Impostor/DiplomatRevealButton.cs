@@ -7,6 +7,7 @@ using TownOfUs.Assets;
 using TownOfUs.Modifiers.Crewmate;
 using TownOfUs.Roles.Crewmate;
 using UnityEngine;
+using Vigilante.Assets;
 using Vigilante.Roles.Impostor;
 
 namespace Vigilante.MeetingAbilities.Impostor;
@@ -21,7 +22,7 @@ public class DiplomatRevealButton : MeetingActionButton
 
     public override int MaxUses => 0;
 
-    public override LoadableAsset<Sprite> Sprite => TouAssets.RevealCleanSprite;
+    public override LoadableAsset<Sprite> Sprite => VigilanteAssets.DiplomatRevealButton;
 
     public override bool HideUponWrapUp => true;
     public override bool DisableUponUse => true;

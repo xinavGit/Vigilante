@@ -50,6 +50,9 @@ public static class VigilanteAssets
     public static LoadableAsset<Sprite> InspectorPublishButton { get; } = new LoadableResourceAsset($"{ButtonPath}.Publish.png", 300f);
     public static LoadableAsset<Sprite> InspectorForgeButton { get; } = new LoadableResourceAsset($"{ButtonPath}.Forge.png", 300f);
 
+
+    public static LoadableAsset<Sprite> DiplomatRevealButton { get; } = new LoadableResourceAsset($"{ButtonPath}.DiplomatReveal.png");
+
     // Option Banners:
     public static LoadableAsset<Sprite> ChameleonBanner { get; } = new LoadableResourceAsset($"{BannerPath}.ChameleonBanner.png");
     public static LoadableAsset<Sprite> DecryptorBanner { get; } = new LoadableResourceAsset($"{BannerPath}.DecryptorBanner.png");
