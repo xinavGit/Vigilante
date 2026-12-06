@@ -67,10 +67,10 @@ public sealed class DiplomatRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigilan
             [
                 new(MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Manipulate", "Manipulate"),
                     MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Manipulate.WikiDescription"),
-                    TouImpAssets.ControlSprite),
+                    VigilanteAssets.DiplomatManipulate),
                 new(MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Reveal", "Reveal"),
                     MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Reveal.WikiDescription"),
-                    TouAssets.RevealButtonSprite)
+                    VigilanteAssets.DiplomatRevealButton)
             ];
         }
     }

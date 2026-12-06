@@ -65,6 +65,23 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IVigila
         Icon = VigilanteAssets.RitualistIcon
     };
 
+    [HideFromIl2Cpp]
+    public List<CustomButtonWikiDescription> Abilities
+    {
+        get
+        {
+            return
+            [
+                new(MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Ritual", "Ritual"),
+                    MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Ritual.WikiDescription"),
+                    VigilanteAssets.RitualistRitual),
+                new(MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Eliminate", "Eliminate"),
+                    MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Eliminate.WikiDescription"),
+                    VigilanteAssets.RitualistEliminate),
+            ];
+        }
+    }
+
     public override void Initialize(PlayerControl player)
     {
         RoleBehaviourStubs.Initialize(this, player);

@@ -82,7 +82,10 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
                     VigilanteAssets.InspectorInspect),
                 new(MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Publish", "Publish"),
                     MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Publish.WikiDescription"),
-                    TouAssets.RevealButtonSprite)
+                    VigilanteAssets.InspectorPublishButton),
+                new(MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Forge", "Forge"),
+                    MiraLocaleManager.Get($"Vigilante.Role.{IdPart}.Forge.WikiDescription"),
+                    VigilanteAssets.InspectorForgeButton)
             ];
         }
     }
@@ -222,10 +225,32 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
             return;
         }
 
+        if (PlayerControl.LocalPlayer.Data.Role is InspectorRole insp)
+        {
+            insp.playersPublished++;
+            insp.RefreshButtons();
+        }
+
+
         if (InspectedPlayers.TryGetValue(inspectTarget, out RoleBehaviour? publishRole) && publishRole != null)
         {
-            RpcInspectorPublish(inspectTarget, RoleId.Get(publishRole.GetType()));
+            if (OptionGroupSingleton<InspectorOptions>.Instance.DelayPublishes.Value)
+            {
+                inspectTarget.RpcAddModifier<InspectorToBePublishedModifier>(RoleId.Get(publishRole.GetType()));
+
+                var notif = Helpers.CreateAndShowNotification(
+                    $"<b>{MiraLocaleManager.Get("Information will be published about <player> at the beginning of the next meeting.")
+                    .Replace("<player>", $"{inspectTarget.Data.PlayerName}")}</b>",
+                    Color.white, new Vector3(0f, 1f, -20f), spr: VigilanteAssets.InspectorIcon.LoadAsset());
+
+                notif.AdjustNotification();
+            }
+            else
+            {
+                RpcInspectorPublish(inspectTarget, RoleId.Get(publishRole.GetType()));
+            }
         }
+
     }
 
     [HideFromIl2Cpp]
@@ -237,9 +262,30 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
         {
             return;
         }
+        
+        if (PlayerControl.LocalPlayer.Data.Role is InspectorRole insp)
+        {
+            insp.playersPublished++;
+            insp.RefreshButtons();
+        }
+
+        if (OptionGroupSingleton<InspectorOptions>.Instance.DelayPublishes.Value)
+        {
+            target.RpcAddModifier<InspectorToBePublishedModifier>(RoleId.Get(role.GetType()));
+
+            var notif = Helpers.CreateAndShowNotification(
+                    $"<b>{MiraLocaleManager.Get("Information will be published about <player> at the beginning of the next meeting.")
+                    .Replace("<player>", $"{target.Data.PlayerName}")}</b>",
+                    Color.white, new Vector3(0f, 1f, -20f), spr: VigilanteAssets.InspectorIcon.LoadAsset());
+
+            notif.AdjustNotification();
+        }
+        else
+        {
+            RpcInspectorPublish(target, RoleId.Get(role.GetType()));
+        }
 
         inspectGuesserMenu?.Close();
-        RpcInspectorPublish(target, RoleId.Get(role.GetType()));
     }
 
     [HideFromIl2Cpp]
@@ -365,7 +411,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
             return true;
         }
 
-        if (target.HasModifier<InspectorPublishedModifier>())
+        if (target.HasModifier<InspectorPublishedModifier>() || target.HasModifier<InspectorToBePublishedModifier>())
         {
             return true;
         }
@@ -398,7 +444,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
             return true;
         }
 
-        if (target.HasModifier<InspectorPublishedModifier>())
+        if (target.HasModifier<InspectorPublishedModifier>() || target.HasModifier<InspectorToBePublishedModifier>())
         {
             return true;
         }
@@ -417,6 +463,12 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
         if (Minigame.Instance)
         {
             Minigame.Instance.Close();
+        }
+
+        if (PlayerControl.LocalPlayer.Data.Role is InspectorRole insp)
+        {
+            inspected.RemoveModifier<InspectorRevealModifier>();
+            insp.RefreshButtons();
         }
 
         Coroutines.Start(MiscUtils.CoFlash(VigilanteColors.Inspector));
@@ -442,12 +494,6 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
         }*/
 
         InspectedPlayers.Remove(inspected);
-        if (PlayerControl.LocalPlayer.Data.Role is InspectorRole insp)
-        {
-            inspected.RemoveModifier<InspectorRevealModifier>();
-            insp.RefreshButtons();
-            insp.playersPublished++;
-        }
 
         inspected.AddModifier<InspectorPublishedModifier>(RoleManager.Instance.GetRole((RoleTypes)publishRole));
         
@@ -456,7 +502,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IVigila
     [HideFromIl2Cpp]
     public void InspectPlayer(PlayerControl inspected, RoleBehaviour inspectRole) //not static because of the GenButtons line
     {
-        if (inspected.Data.Role.Role == inspectRole.Role || (OptionGroupSingleton<InspectorOptions>.Instance.CrewVariantsInspectable.Value && inspected.Data.Role is ICrewVariant variant && variant.CrewVariant.Role == inspectRole.Role))
+        if (inspected.Data.Role.Role == inspectRole.Role)
         {
             Coroutines.Start(MiscUtils.CoFlash(TownOfUsColors.Doomsayer));
 

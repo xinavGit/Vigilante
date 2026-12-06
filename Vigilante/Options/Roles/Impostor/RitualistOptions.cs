@@ -20,7 +20,10 @@ public class RitualistOptions : AbstractOptionGroup<RitualistRole>
     public override string GroupName => MiraLocaleManager.Get("Vigilante.Role.Ritualist", "Ritualist");
 
     public ModdedNumberOption MaxEliminations { get; } = new(
-        "Vigilante.Options.Ritualist.MaxEliminations", 3f, 1f, 15f, 1f, MiraNumberSuffixes.None);
+        "Vigilante.Options.Ritualist.MaxEliminations", 3f, 1f, 15f, 1f, MiraNumberSuffixes.None)
+    {
+        Visible = () => OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == (int)RitualistRitualDeathType.InMeeting
+    };
 
     public ModdedNumberOption RitualCooldown { get; } =
         new($"Vigilante.Options.Ritualist.RitualCooldown", 25f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);

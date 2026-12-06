@@ -14,7 +14,7 @@
     <string name="Vigilante.Role.Chameleon.TabDescription">Use your Camouflage ability to turn invisible and gather information.</string>
     <string name="Vigilante.Role.Chameleon.WikiDescription">The Chameleon is a Crewmate Investigative role that can use their ability to temporarily turn invisible to all other players. During the time that they are invisible, the Chameleon will get a speed boost, and if settings allow, the ability to vent. Idea by mystic_haze2</string>
     <string name="Vigilante.Role.Chameleon.Camouflage">Camouflage</string>
-    <string name="Vigilante.Role.Chameleon.Camoflauge.WikiDescription">Camouflage to turn invisible. While invisible, you gain a speed boost and will be able to vent if settings allow.</string>
+    <string name="Vigilante.Role.Chameleon.Camouflauge.WikiDescription">Camouflage to turn invisible. While invisible, you gain a speed boost and will be able to vent if settings allow.</string>
     <!-- Chameleon Feedback -->
     <string name="Vigilante.Feedback.ChameleonUncamouflage">Uncamouflage</string>
     <string name="Vigilante.Feedback.ChameleonCamouflaged">Camouflaged</string>
@@ -57,8 +57,9 @@
     <string name="Vigilante.Role.Inspector.Inspect">Inspect</string>
     <string name="Vigilante.Role.Inspector.Inspect.WikiDescription">Inspect a player during the meeting to check if they are a certain role with a guesser menu.</string>
     <string name="Vigilante.Role.Inspector.Publish">Publish</string>
-    <string name="Vigilante.Role.Inspector.Publish.WikiDescription">Reveal the role of a player that you successfully inspected to everyone. This does not reveal alliance modifiers.</string>
+    <string name="Vigilante.Role.Inspector.Publish.WikiDescription">Reveal the role of a player that you successfully inspected to everyone. If the player is an egotist, evils will be able to see that they are an egotist.</string>
     <string name="Vigilante.Role.Inspector.Forge">Forge</string>
+    <string name="Vigilante.Role.Inspector.Forge.WikiDescription">This only applies to an Inspector with an alliance modifier. You can forge someone's role to publish them as any role you desire.</string>
     <!-- Inspector Feedback -->
     <string name="Vigilante.Feedback.Inspector.InspectsRemaining">inspections used this round.</string>
     <string name="Vigilante.Feedback.Inspector.InspectFalse">[player] does not seem to be the [role].</string>
@@ -83,6 +84,7 @@
     <string name="Vigilante.Options.Inspector.InspectableRolesEnumAll">All Roles</string>
     <string name="Vigilante.Options.Inspector.PublishAllianceMods">Publish Shows Alliance Modifiers</string>
     <string name="Vigilante.Options.Inspector.CrewVariantsAreCorrect">Crew Variants Of Evil Roles Are Publishable</string>
+    <string name="Vigilante.Options.Inspector.DelayPublishes">Delay Publishes To Next Meeting Start</string>
 
     <!-- Magistrate now renamed from Judge - Crewmate Power -->
     <!-- Magistrate Wiki / Abilities -->
@@ -265,7 +267,7 @@
     <string name="Vigilante.Role.Ritualist.IntroBlurb">Preform blood rituals to guess!</string>
     <string name="Vigilante.Role.Ritualist.MedDescription">Use blood rituals to guess players' roles.</string>
     <string name="Vigilante.Role.Ritualist.TabDescription">Preform blood rituals to guess roles without dying on misguess.</string> <!-- remember oracle bless stuff -->
-    <string name="Vigilante.Role.Ritualist.WikiDescription">The Ritualist is an Impostor Killing role that can attempt to guess the roles of players during the round using blood rituals. The Ritualist will know if they are right or wrong about their guess. If they are right, their role will be visible to all impostors and the Ritualist can strike down the revealed player during the meeting. It will be publicly announced that a Ritualist has striked a player.</string>
+    <string name="Vigilante.Role.Ritualist.WikiDescription">The Ritualist is an Impostor Killing role that can attempt to guess the roles of players during the round using blood rituals. The Ritualist will know if they are right or wrong about their guess. If they are right, their role will be visible to all impostors and the Ritualist can strike down the revealed player during the meeting (or the player will die immediately, depending on settings). It will be publicly announced that a Ritualist has striked a player.</string>
     <string name="Vigilante.Role.Ritualist.Ritual">Ritual</string>
     <string name="Vigilante.Role.Ritualist.Ritual.WikiDescription">Preform a blood ritual, attempting to guess a player's role. If you are correct, their role will be visible to all impostors and depending on settings you can either strike them down in the meeting or they will die immediately. Being wrong will increase your ritual cooldown.</string>
     <string name="Vigilante.Role.Ritualist.Eliminate">Strike</string>

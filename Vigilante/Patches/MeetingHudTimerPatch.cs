@@ -57,8 +57,12 @@ public static class MeetingHudTimerPatch
                 }
                 break;*/
             case RitualistRole rit:
-                newText =
+
+                if (OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == (int)RitualistRitualDeathType.InMeeting)
+                {
+                    newText =
                     $"\n{rit.StrikesLeft} / {(int)OptionGroupSingleton<RitualistOptions>.Instance.MaxEliminations} {MiraLocaleManager.Get("Vigilante.Feedback.Ritualist.EliminationsRemaining")}";
+                }
 
                 break;
         }

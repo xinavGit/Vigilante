@@ -19,7 +19,7 @@ public class ChameleonOptions : AbstractOptionGroup<ChameleonRole>
         "Vigilante.Options.ChameleonCooldown", 20f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
 
     public ModdedNumberOption CamouflageDuration { get; } = new(
-        "Vigilante.Options.ChameleonDuration", 7f, 1f, 60f, 0.25f, MiraNumberSuffixes.Seconds);
+        "Vigilante.Options.ChameleonDuration", 15f, 2.5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
 
     public ModdedNumberOption CamouflageSpeedBoost { get; } = new(
         "Vigilante.Options.ChameleonSpeedBoost", 1.25f, 1.1f, 2f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00");
