@@ -14,6 +14,7 @@ using Vigilante.Options;
 using Vigilante.Buttons.Crewmate;
 using MiraAPI.Translation;
 using Vigilante.Roles.Crewmate;
+using Reactor.Utilities;
 
 namespace Vigilante.Modifiers.Logic.Crewmate;
 
@@ -69,6 +70,8 @@ public sealed class ChameleonCamouflageModifier : ConcealedModifier, IVisualAppe
 
         Player.RawSetAppearance(this);
         Player.cosmetics.ToggleNameVisible(false);
+
+        Coroutines.Start(MiscUtils.CoFlash(VigilanteColors.Chameleon, Duration, 0.25f));
 
         var touAbilityEvent = new TouAbilityEvent(AbilityType.SwooperSwoop, Player);
         MiraEventManager.InvokeEvent(touAbilityEvent);
