@@ -63,6 +63,7 @@ public sealed class ChameleonCamouflageModifier : ConcealedModifier, IVisualAppe
         if (Player.AmOwner)
         {
             TouAudio.PlaySound(TouAudio.SwooperActivateSound);
+            Coroutines.Start(MiscUtils.CoFlash(VigilanteColors.Chameleon, Duration, 0.25f));
 
             var button = CustomButtonSingleton<ChameleonCamouflageButton>.Instance;
             button.OverrideName(MiraLocaleManager.Get("Vigilante.Role.ChameleonUncamouflage", "Camoflauge"));
@@ -70,8 +71,6 @@ public sealed class ChameleonCamouflageModifier : ConcealedModifier, IVisualAppe
 
         Player.RawSetAppearance(this);
         Player.cosmetics.ToggleNameVisible(false);
-
-        Coroutines.Start(MiscUtils.CoFlash(VigilanteColors.Chameleon, Duration, 0.25f));
 
         var touAbilityEvent = new TouAbilityEvent(AbilityType.SwooperSwoop, Player);
         MiraEventManager.InvokeEvent(touAbilityEvent);
