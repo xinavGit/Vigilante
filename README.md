@@ -1,3 +1,6 @@
+> [!WARNING]
+> This repo is no longer worked on as of December 2026 as the mod's functionality has been added to Divani Mods. Check out <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn">Divani Mods</a>!
+
 <div align="center">
   <img src="./Images/VigilanteBanner.png" alt="Vigilante"/>
   <p>Vigilante</p>
